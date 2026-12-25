@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="winter">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://cdn.tailwindcss.com https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Calorie Counter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root, [data-theme="winter"] {
+            --bg-gradient: linear-gradient(180deg, #0b1628 0%, #132847 60%, #1c3b64 100%);
+            --card-bg: rgba(15, 29, 52, 0.78);
+            --card-border: rgba(148, 197, 255, 0.18);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --accent-soft: rgba(56, 189, 248, 0.16);
+            --input-bg: rgba(10, 20, 38, 0.72);
+            --progress-bg: rgba(148, 163, 184, 0.2);
+            --badge-bg: rgba(56, 189, 248, 0.15);
+            --menu-banner: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(248, 250, 252, 0.08));
+        }
+        [data-theme="summer"] {
+            --bg-gradient: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 48%, #0284c7 100%);
+            --card-bg: rgba(12, 34, 56, 0.74);
+            --card-border: rgba(253, 224, 71, 0.28);
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --accent: #facc15;
+            --accent-hover: #eab308;
+            --accent-soft: rgba(250, 204, 21, 0.18);
+            --input-bg: rgba(8, 25, 43, 0.7);
+            --progress-bg: rgba(255, 255, 255, 0.2);
+            --badge-bg: rgba(250, 204, 21, 0.2);
+            --menu-banner: linear-gradient(90deg, rgba(250, 204, 21, 0.22), rgba(56, 189, 248, 0.16));
+        }
+        [data-theme="autumn"] {
+            --bg-gradient: linear-gradient(180deg, #2b140d 0%, #532312 58%, #7c2d12 100%);
+            --card-bg: rgba(38, 18, 11, 0.8);
+            --card-border: rgba(251, 146, 60, 0.26);
+            --text-main: #fff7ed;
+            --text-muted: #fdba74;
+            --accent: #f97316;
+            --accent-hover: #ea580c;
+            --accent-soft: rgba(249, 115, 22, 0.2);
+            --input-bg: rgba(26, 11, 7, 0.75);
+            --progress-bg: rgba(251, 146, 60, 0.2);
+            --badge-bg: rgba(249, 115, 22, 0.2);
+            --menu-banner: linear-gradient(90deg, rgba(249, 115, 22, 0.24), rgba(234, 88, 12, 0.14));
+        }
+        [data-theme="spring"] {
+            --bg-gradient: linear-gradient(180deg, #2d1633 0%, #4a204d 55%, #702963 100%);
+            --card-bg: rgba(40, 17, 46, 0.78);
+            --card-border: rgba(249, 168, 212, 0.28);
+            --text-main: #fdf2f8;
+            --text-muted: #f5d0fe;
+            --accent: #f472b6;
+            --accent-hover: #ec4899;
+            --accent-soft: rgba(244, 114, 182, 0.2);
+            --input-bg: rgba(26, 10, 31, 0.72);
+            --progress-bg: rgba(249, 168, 212, 0.2);
+            --badge-bg: rgba(244, 114, 182, 0.2);
+            --menu-banner: linear-gradient(90deg, rgba(244, 114, 182, 0.24), rgba(167, 243, 208, 0.12));
+        }
+        [data-theme="halloween"] {
+            --bg-gradient: linear-gradient(180deg, #0d0714 0%, #1c0f2b 58%, #2e1065 100%);
+            --card-bg: rgba(18, 10, 30, 0.84);
+            --card-border: rgba(249, 115, 22, 0.35);
+            --text-main: #faf5ff;
+            --text-muted: #c4b5fd;
+            --accent: #fb923c;
+            --accent-hover: #f97316;
+            --accent-soft: rgba(251, 146, 60, 0.22);
+            --input-bg: rgba(11, 5, 19, 0.8);
+            --progress-bg: rgba(196, 181, 253, 0.18);
+            --badge-bg: rgba(251, 146, 60, 0.22);
+            --menu-banner: linear-gradient(90deg, rgba(251, 146, 60, 0.25), rgba(124, 58, 237, 0.2));
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .theme-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .theme-input {
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+        }
+        .theme-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-soft);
+        }
+        .theme-muted-text { color: var(--text-muted); }
+        .theme-accent-text { color: var(--accent); }
+        .theme-accent-bg { background: var(--accent); color: #0f172a; }
+        .theme-accent-bg:hover { background: var(--accent-hover); }
+        .theme-badge { background: var(--badge-bg); color: var(--accent); }
+        .menu-banner { background: var(--menu-banner); border: 1px solid var(--card-border); }
+
+        @keyframes floatDown {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.75; }
+            85% { opacity: 0.6; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+        .particle {
+            position: fixed;
+            top: -40px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatDown linear infinite;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .touch-manipulation { touch-action: manipulation; }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30">
+    <!-- Фоновый слой частиц -->
+    <div id="particles-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Основной контейнер -->
+    <div class="relative z-10 max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-20 space-y-4">
+
+        <!-- Верхняя плашка фактов (слева) и огонёк-стрик (справа) -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <button id="fact-pill" type="button" class="touch-manipulation flex items-center gap-2 px-3 py-1.5 rounded-full theme-card text-xs sm:text-sm text-left max-w-full sm:max-w-lg hover:opacity-90 transition cursor-pointer">
+                <span class="shrink-0">💡</span>
+                <span id="fact-text" class="truncate sm:whitespace-normal">Drinking water before meals helps control appetite naturally.</span>
+            </button>
+            <button id="streak-btn" type="button" class="touch-manipulation flex items-center gap-1.5 px-3 py-1.5 rounded-full theme-card text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+                <span>🔥</span>
+                <span id="streak-count" class="tabular-nums">0</span>
+                <span id="streak-label" class="theme-muted-text font-medium hidden sm:inline">Streak</span>
+            </button>
+        </div>
+
+        <!-- Шапка -->
+        <header class="theme-card rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl theme-accent-bg flex items-center justify-center font-extrabold text-lg shadow-md">
+                    ⚡
+                </div>
+                <div>
+                    <h1 id="app-title" class="text-lg sm:text-xl font-bold leading-tight">Calorie Counter</h1>
+                    <p id="current-date" class="text-xs theme-muted-text"></p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <!-- Переключатель тем -->
+                <div class="flex items-center gap-1 theme-input rounded-xl p-1">
+                    <button type="button" data-theme-btn="winter" title="Winter" class="touch-manipulation w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/10 transition">❄️</button>
+                    <button type="button" data-theme-btn="spring" title="Spring" class="touch-manipulation w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/10 transition">🌸</button>
+                    <button type="button" data-theme-btn="summer" title="Summer" class="touch-manipulation w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/10 transition">☀️</button>
+                    <button type="button" data-theme-btn="autumn" title="Autumn" class="touch-manipulation w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/10 transition">🍂</button>
+                    <button type="button" data-theme-btn="halloween" title="Halloween" class="touch-manipulation w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/10 transition">🎃</button>
+                </div>
+
+                <!-- Эффекты -->
+                <button id="toggle-effects-btn" type="button" class="touch-manipulation px-2.5 py-2 rounded-xl theme-input text-xs font-medium flex items-center gap-1 hover:bg-white/10 transition">
+                    <span id="effects-icon">✨</span>
+                    <span id="effects-label" class="hidden sm:inline">Effects</span>
+                </button>
+
+                <!-- Профиль (внутри Language) -->
+                <button id="open-profile-btn" type="button" class="touch-manipulation px-3 py-2 rounded-xl theme-accent-bg text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
+                    <span>👤</span>
+                    <span id="profile-btn-label">Profile</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Сводка калорий за день -->
+        <section class="theme-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <p id="eaten-today-label" class="text-xs sm:text-sm theme-muted-text mb-1">Eaten today</p>
+                    <div class="flex items-baseline gap-2">
+                        <span id="total-calories" class="text-3xl sm:text-4xl font-extrabold tabular-nums">0</span>
+                        <span class="theme-muted-text text-sm sm:text-base">/ <span id="goal-calories-display" class="tabular-nums font-semibold">2200</span> <span id="kcal-unit">kcal</span></span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="progress-percent" class="px-2.5 py-1 rounded-lg theme-badge text-xs sm:text-sm font-bold tabular-nums">0%</span>
+                    <button id="edit-goal-btn" type="button" class="touch-manipulation px-2.5 py-1 rounded-lg theme-input text-xs font-medium hover:bg-white/10 transition">Goal</button>
+                </div>
+            </div>
+
+            <!-- Редактор цели -->
+            <div id="goal-editor" class="hidden flex items-center gap-2 pt-1">
+                <input id="goal-input" type="number" min="800" max="8000" step="50" class="theme-input rounded-xl px-3 py-2 text-sm w-32 tabular-nums">
+                <button id="save-goal-btn" type="button" class="touch-manipulation theme-accent-bg px-3 py-2 rounded-xl text-xs font-semibold">Save</button>
+                <button id="cancel-goal-btn" type="button" class="touch-manipulation theme-input px-3 py-2 rounded-xl text-xs font-medium">Cancel</button>
+            </div>
+
+            <!-- Прогресс бар -->
+            <div class="w-full h-3 rounded-full overflow-hidden" style="background: var(--progress-bg);">
+                <div id="progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--accent);"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                <p id="remaining-calories-text" class="theme-muted-text">Remaining: 2200 kcal</p>
+                <p id="streak-tolerance-hint" class="theme-muted-text text-[11px] sm:text-xs">🔥 Streak counts within ±400 kcal of goal</p>
+            </div>
+        </section>
+
+        <!-- Быстрое добавление (пресеты) -->
+        <section class="theme-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+                <h2 class="text-sm sm:text-base font-bold flex items-center gap-1.5">
+                    <span class="theme-accent-text">⚡</span>
+                    <span id="quick-add-title">Quick Add</span>
+                </h2>
+                <button id="toggle-preset-manage-btn" type="button" class="touch-manipulation text-xs theme-accent-text font-medium hover:underline">Manage</button>
+            </div>
+            <div id="presets-container" class="flex flex-wrap gap-2"></div>
+
+            <!-- Форма добавления пресета -->
+            <form id="add-preset-form" class="hidden grid grid-cols-1 sm:grid-cols-4 gap-2 pt-2 border-t border-white/10">
+                <input id="preset-name" type="text" maxlength="80" required placeholder="Preset name" class="theme-input rounded-xl px-3 py-2 text-sm sm:col-span-2">
+                <input id="preset-calories" type="number" min="1" max="10000" required placeholder="kcal" class="theme-input rounded-xl px-3 py-2 text-sm tabular-nums">
+                <div class="flex gap-2">
+                    <input id="preset-grams" type="number" min="1" max="5000" placeholder="g" class="theme-input rounded-xl px-3 py-2 text-sm w-full tabular-nums">
+                    <button type="submit" class="touch-manipulation theme-accent-bg px-3 py-2 rounded-xl text-sm font-semibold shrink-0">+</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Форма добавления записи -->
+        <section class="theme-card rounded-2xl p-4 space-y-3">
+            <h2 id="add-food-title" class="text-sm sm:text-base font-bold">Add Food</h2>
+            <form id="food-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                <div class="sm:col-span-5">
+                    <label id="food-name-label" for="food-name" class="block text-xs theme-muted-text mb-1">Dish name</label>
+                    <input id="food-name" list="food-suggestions" type="text" maxlength="100" required placeholder="e.g. Oatmeal" class="theme-input w-full rounded-xl px-3 py-2.5 text-sm">
+                    <datalist id="food-suggestions"></datalist>
+                </div>
+                <div class="sm:col-span-2">
+                    <label id="food-grams-label" for="food-grams" class="block text-xs theme-muted-text mb-1">Grams</label>
+                    <input id="food-grams" type="number" min="1" max="5000" placeholder="100" class="theme-input w-full rounded-xl px-3 py-2.5 text-sm tabular-nums">
+                </div>
+                <div class="sm:col-span-2">
+                    <label id="food-calories-label" for="food-calories" class="block text-xs theme-muted-text mb-1">Calories</label>
+                    <input id="food-calories" type="number" min="1" max="10000" required placeholder="kcal" class="theme-input w-full rounded-xl px-3 py-2.5 text-sm tabular-nums">
+                </div>
+                <div class="sm:col-span-3 flex items-end gap-2">
+                    <button id="add-entry-btn" type="submit" class="touch-manipulation flex-1 theme-accent-bg py-2.5 px-4 rounded-xl text-sm font-semibold shadow-sm transition">Add</button>
+                    <button id="save-as-preset-btn" type="button" title="Save as preset" class="touch-manipulation theme-input py-2.5 px-3 rounded-xl text-sm hover:bg-white/10 transition">⭐</button>
+                </div>
+            </form>
+            <p id="auto-calc-hint" class="hidden text-xs theme-accent-text"></p>
+        </section>
+
+        <!-- Тематическое меню блюд -->
+        <section class="theme-card rounded-2xl p-4 space-y-3">
+            <div class="menu-banner rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span id="menu-theme-decor" class="text-lg">❄️🎄</span>
+                    <h2 id="menu-title" class="text-sm sm:text-base font-bold">Menu</h2>
+                </div>
+                <input id="menu-search" type="search" maxlength="60" placeholder="Search dishes..." class="theme-input rounded-xl px-3 py-1.5 text-xs sm:text-sm w-full sm:w-56">
+            </div>
+
+            <!-- Категории -->
+            <div id="menu-categories" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                <button type="button" data-cat="all" class="menu-cat-btn touch-manipulation px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition">All</button>
+                <button type="button" data-cat="1" class="menu-cat-btn touch-manipulation px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition">1st</button>
+                <button type="button" data-cat="2" class="menu-cat-btn touch-manipulation px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition">2nd</button>
+                <button type="button" data-cat="3" class="menu-cat-btn touch-manipulation px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition">3rd / Drinks</button>
+                <button type="button" data-cat="snacks" class="menu-cat-btn touch-manipulation px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition">Snacks</button>
+                <button type="button" data-cat="sweets" class="menu-cat-btn touch-manipulation px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition">Sweets</button>
+            </div>
+
+            <!-- Сетка блюд -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-96 overflow-y-auto pr-1"></div>
+        </section>
+
+        <!-- Журнал за сегодня -->
+        <section class="theme-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <h2 id="log-title" class="text-sm sm:text-base font-bold">Today's Log</h2>
+                    <span id="entries-count" class="px-2 py-0.5 rounded-full theme-badge text-xs font-bold tabular-nums">0</span>
+                </div>
+                <button id="reset-day-btn" type="button" class="touch-manipulation text-xs text-rose-400 hover:text-rose-300 font-medium px-2 py-1 rounded-lg hover:bg-rose-500/10 transition">
+                    <span id="reset-day-label">Reset Day</span>
+                </button>
+            </div>
+            <div id="food-log-container" class="space-y-2"></div>
+        </section>
+    </div>
+
+    <!-- Модальное окно Профиля (с выбором Language) -->
+    <div id="profile-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/60 backdrop-blur-sm">
+        <div class="theme-card rounded-2xl w-full max-w-md p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 id="profile-modal-title" class="text-lg font-bold">Profile & Settings</h3>
+                <button id="profile-close-btn" type="button" class="touch-manipulation w-8 h-8 rounded-lg theme-input flex items-center justify-center">✕</button>
+            </div>
+
+            <!-- Выбор языка -->
+            <div class="p-3 rounded-xl theme-input space-y-1.5">
+                <label for="lang-select" class="block text-xs font-semibold theme-accent-text">Language</label>
+                <select id="lang-select" class="w-full bg-slate-900 text-white rounded-lg px-3 py-2 text-sm border border-white/15 focus:outline-none">
+                    <option value="en">English (EN)</option>
+                    <option value="ru">Русский (RU)</option>
+                    <option value="uk">Українська (UK)</option>
+                    <option value="be">Беларуская (BE)</option>
+                    <option value="pl">Polski (PL)</option>
+                    <option value="bg">Български (BG)</option>
+                    <option value="zh">中文 (ZH)</option>
+                    <option value="fr">Français (FR)</option>
+                    <option value="es">Español (ES)</option>
+                    <option value="pt">Português (PT)</option>
+                    <option value="ja">日本語 (JA)</option>
+                    <option value="it">Italiano (IT)</option>
+                    <option value="de">Deutsch (DE)</option>
+                </select>
+            </div>
+
+            <form id="profile-form" class="space-y-3">
+                <div>
+                    <label id="nickname-label" class="block text-xs theme-muted-text mb-1">Nickname</label>
+                    <input id="profile-nickname" type="text" maxlength="40" placeholder="Alex" class="theme-input w-full rounded-xl px-3 py-2 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" data-gender="male" class="gender-btn touch-manipulation py-2 rounded-xl theme-input text-sm font-medium">Male</button>
+                    <button type="button" data-gender="female" class="gender-btn touch-manipulation py-2 rounded-xl theme-input text-sm font-medium">Female</button>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label id="age-label" class="block text-xs theme-muted-text mb-1">Age</label>
+                        <input id="profile-age" type="number" min="10" max="100" value="25" class="theme-input w-full rounded-xl px-3 py-2 text-sm tabular-nums">
+                    </div>
+                    <div>
+                        <label id="height-label" class="block text-xs theme-muted-text mb-1">Height (cm)</label>
+                        <input id="profile-height" type="number" min="100" max="240" value="175" class="theme-input w-full rounded-xl px-3 py-2 text-sm tabular-nums">
+                    </div>
+                    <div>
+                        <label id="weight-label" class="block text-xs theme-muted-text mb-1">Weight (kg)</label>
+                        <input id="profile-weight" type="number" min="30" max="250" value="72" class="theme-input w-full rounded-xl px-3 py-2 text-sm tabular-nums">
+                    </div>
+                </div>
+                <div>
+                    <label id="activity-label" class="block text-xs theme-muted-text mb-1">Activity</label>
+                    <select id="profile-activity" class="theme-input w-full rounded-xl px-3 py-2 text-sm bg-slate-900">
+                        <option value="1.2">Sedentary (1.2)</option>
+                        <option value="1.375">Light (1.375)</option>
+                        <option value="1.55" selected>Moderate (1.55)</option>
+                        <option value="1.725">Active (1.725)</option>
+                        <option value="1.9">Very active (1.9)</option>
+                    </select>
+                </div>
+                <div>
+                    <label id="goal-type-label" class="block text-xs theme-muted-text mb-1">Goal</label>
+                    <select id="profile-goal-type" class="theme-input w-full rounded-xl px-3 py-2 text-sm bg-slate-900">
+                        <option value="lose">Lose weight (-15%)</option>
+                        <option value="maintain" selected>Maintain (0%)</option>
+                        <option value="gain">Gain mass (+15%)</option>
+                    </select>
+                </div>
+                <div class="p-3 rounded-xl theme-badge flex items-center justify-between">
+                    <span id="calc-result-label" class="text-xs font-medium">Recommended daily norm:</span>
+                    <span id="calc-result-value" class="text-base font-extrabold tabular-nums">2200 kcal</span>
+                </div>
+                <div class="flex gap-2 pt-1">
+                    <button type="submit" id="profile-save-btn" class="touch-manipulation flex-1 theme-accent-bg py-2.5 rounded-xl text-sm font-semibold">Save Profile</button>
+                    <button type="button" id="profile-cancel-btn" class="touch-manipulation theme-input px-4 py-2.5 rounded-xl text-sm font-medium">Cancel</button>
+                </div>
+            </form>
+
+            <!-- Отдельный блок поддержки -->
+            <div class="mt-4 pt-4 border-t border-white/10 space-y-2">
+                <p id="support-hint" class="text-[11px] theme-muted-text">Optional — helps keep the app free and updated.</p>
+                <a id="support-link-btn" href="https://www.patreon.com/c/Lagorifm4_project?fromConcierge=true" target="_blank" rel="noopener noreferrer nofollow"
+                    class="touch-manipulation w-full py-2.5 px-4 rounded-xl border border-amber-400/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 text-sm font-semibold flex items-center justify-center gap-2 transition">
+                    <span>💛</span>
+                    <span id="support-btn-label">Support the Project</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Лёгкий тост-уведомление -->
+    <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+        <div id="toast-message" class="px-4 py-2 rounded-xl theme-card text-xs sm:text-sm font-semibold shadow-lg"></div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_KEYS = {
+                theme: 'cc_theme_v1',
+                lang: 'cc_lang_v1',
+                goal: 'cc_goal_v1',
+                entries: 'cc_entries_v1',
+                presets: 'cc_presets_v1',
+                profile: 'cc_profile_v1',
+                effects: 'cc_effects_v1',
+                streakDays: 'cc_streak_days_v1'
+            };
+
+            const ALLOWED_THEMES = new Set(['winter', 'spring', 'summer', 'autumn', 'halloween']);
+            const ALLOWED_LANGS = new Set(['en', 'ru', 'uk', 'be', 'pl', 'bg', 'zh', 'fr', 'es', 'pt', 'ja', 'it', 'de']);
+
+            const DEFAULT_PRESETS = [
+                { id: 'p1', name: 'Oatmeal', calories: 250, grams: 250 },
+                { id: 'p2', name: 'Banana', calories: 105, grams: 120 },
+                { id: 'p3', name: 'Boiled Eggs (2)', calories: 155, grams: 100 },
+                { id: 'p4', name: 'Chicken Breast', calories: 165, grams: 100 }
+            ];
+
+            const I18N = {
+                en: {
+                    locale: 'en-US', appTitle: 'Calorie Counter', effects: 'Effects', profile: 'Profile',
+                    eatenToday: 'Eaten today', kcal: 'kcal', g: 'g', goal: 'Goal', save: 'Save', cancel: 'Cancel',
+                    remaining: 'Remaining', over: 'Over limit by', streak: 'Streak', streakHint: '🔥 Streak counts within ±400 kcal of goal',
+                    quickAdd: 'Quick Add', manage: 'Manage', done: 'Done', addFood: 'Add Food', dishName: 'Dish name',
+                    grams: 'Grams', calories: 'Calories', add: 'Add', menu: 'Menu', searchPlaceholder: 'Search dishes...',
+                    catAll: 'All', cat1: '1st', cat2: '2nd', cat3: '3rd / Drinks', catSnacks: 'Snacks', catSweets: 'Sweets',
+                    todayLog: "Today's Log", resetDay: 'Reset Day', emptyLog: 'No meals logged yet today.',
+                    saved: 'Saved!', added: 'Added', deleted: 'Deleted', dayReset: 'Day cleared'
+                },
+                ru: {
+                    locale: 'ru-RU', appTitle: 'Счётчик калорий', effects: 'Эффекты', profile: 'Профиль',
+                    eatenToday: 'Съедено сегодня', kcal: 'ккал', g: 'г', goal: 'Цель', save: 'Сохранить', cancel: 'Отмена',
+                    remaining: 'Осталось', over: 'Превышение на', streak: 'Огонёк', streakHint: '🔥 Огонёк засчитывается в пределах ±400 ккал от нормы',
+                    quickAdd: 'Быстрое добавление', manage: 'Управление', done: 'Готово', addFood: 'Добавить блюдо', dishName: 'Название блюда',
+                    grams: 'Граммы', calories: 'Калории', add: 'Добавить', menu: 'Меню', searchPlaceholder: 'Поиск блюд...',
+                    catAll: 'Все', cat1: '1-е', cat2: '2-е', cat3: '3-е / Напитки', catSnacks: 'Закуски', catSweets: 'Сладости',
+                    todayLog: 'Журнал за сегодня', resetDay: 'Сбросить день', emptyLog: 'Сегодня пока нет записей.',
+                    saved: 'Сохранено!', added: 'Добавлено', deleted: 'Удалено', dayReset: 'День очищен'
+                },
+                uk: {
+                    locale: 'uk-UA', appTitle: 'Лічильник калорій', effects: 'Ефекти', profile: 'Профіль',
+                    eatenToday: 'Зʼїдено сьогодні', kcal: 'ккал', g: 'г', goal: 'Ціль', save: 'Зберегти', cancel: 'Скасувати',
+                    remaining: 'Залишилось', over: 'Перевищення на', streak: 'Вогник', streakHint: '🔥 Вогник зараховується в межах ±400 ккал від норми',
+                    quickAdd: 'Швидке додавання', manage: 'Керування', done: 'Готово', addFood: 'Додати страву', dishName: 'Назва страви',
+                    grams: 'Грами', calories: 'Калорії', add: 'Додати', menu: 'Меню', searchPlaceholder: 'Пошук страв...',
+                    catAll: 'Усі', cat1: '1-ші', cat2: '2-гі', cat3: '3-ті / Напої', catSnacks: 'Закуски', catSweets: 'Солодощі',
+                    todayLog: 'Журнал за сьогодні', resetDay: 'Скинути день', emptyLog: 'Сьогодні поки немає записів.',
+                    saved: 'Збережено!', added: 'Додано', deleted: 'Видалено', dayReset: 'День очищено'
+                }
+            };
+
+            const FOOD_DB = [
+                { cat: '1', kcal: 49, names: { en: 'Borscht', ru: 'Борщ', uk: 'Борщ' } },
+                { cat: '1', kcal: 54, names: { en: 'Chicken Soup', ru: 'Куриный суп', uk: 'Курячий суп' } },
+                { cat: '2', kcal: 165, names: { en: 'Chicken Breast', ru: 'Куриная грудка', uk: 'Куряча грудка' } },
+                { cat: '2', kcal: 132, names: { en: 'Buckwheat', ru: 'Гречка', uk: 'Гречка' } },
+                { cat: '2', kcal: 88, names: { en: 'Oatmeal', ru: 'Овсянка', uk: 'Вівсянка' } },
+                { cat: '3', kcal: 2, names: { en: 'Black Coffee', ru: 'Чёрный кофе', uk: 'Чорна кава' } },
+                { cat: 'snacks', kcal: 89, names: { en: 'Banana', ru: 'Банан', uk: 'Банан' } },
+                { cat: 'sweets', kcal: 546, names: { en: 'Dark Chocolate', ru: 'Тёмный шоколад', uk: 'Чорний шоколад' } }
+            ];
+
+            const FACTS_LIST = [
+                'Drinking water before meals helps control appetite naturally.',
+                'Alcohol slows down fat burning for up to 24 hours and adds empty calories.',
+                'Smoking reduces lung capacity and slows muscle recovery after workouts.',
+                'Muscle tissue burns more calories at rest than fat tissue.',
+                'Quality sleep (7–9 hours) directly helps weight loss and muscle growth.'
+            ];
+
+            const THEME_DECOR = {
+                winter: '❄️🎄✨',
+                spring: '🌸🌿🦋',
+                summer: '☀️🏖️🌊',
+                autumn: '🍂🍁☕',
+                halloween: '🧙‍♀️🎃🦇'
+            };
+
+            const SUPPORT_URL = 'https://www.patreon.com/c/Lagorifm4_project?fromConcierge=true';
+
+            function sanitizeExternalUrl(url) {
+                try {
+                    const parsed = new URL(String(url));
+                    if (parsed.protocol === 'https:' && parsed.hostname.endsWith('patreon.com')) {
+                        return parsed.toString();
+                    }
+                } catch {}
+                return 'https://www.patreon.com/';
+            }
+
+            function safeGet(key, fallback) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    if (raw === null) return fallback;
+                    const parsed = JSON.parse(raw);
+                    return parsed !== null && parsed !== undefined ? parsed : fallback;
+                } catch {
+                    return fallback;
+                }
+            }
+
+            function safeSet(key, val) {
+                try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+            }
+
+            const todayKey = new Date().toISOString().slice(0, 10);
+
+            const rawTheme = safeGet(STORAGE_KEYS.theme, 'winter');
+            const rawLang = safeGet(STORAGE_KEYS.lang, 'en');
+            const rawStreak = safeGet(STORAGE_KEYS.streakDays, {});
+            const rawEntries = safeGet(STORAGE_KEYS.entries, []);
+
+            const state = {
+                theme: ALLOWED_THEMES.has(rawTheme) ? rawTheme : 'winter',
+                lang: ALLOWED_LANGS.has(rawLang) ? rawLang : 'en',
+                goal: Math.min(8000, Math.max(800, Number(safeGet(STORAGE_KEYS.goal, 2200)) || 2200)),
+                entries: Array.isArray(rawEntries) ? rawEntries.filter(e => e && e.date === todayKey && typeof e.name === 'string') : [],
+                presets: Array.isArray(safeGet(STORAGE_KEYS.presets, DEFAULT_PRESETS)) ? safeGet(STORAGE_KEYS.presets, DEFAULT_PRESETS) : DEFAULT_PRESETS,
+                profile: safeGet(STORAGE_KEYS.profile, { nickname: '', gender: 'male', age: 25, height: 175, weight: 72, activity: 1.55, goalType: 'maintain' }),
+                effects: Boolean(safeGet(STORAGE_KEYS.effects, true)),
+                streakDays: (rawStreak && typeof rawStreak === 'object' && !Array.isArray(rawStreak)) ? rawStreak : {},
+                isManagingPresets: false,
+                activeCategory: 'all',
+                searchQuery: '',
+                factIndex: 0
+            };
+
+            const els = {
+                particlesLayer: document.getElementById('particles-layer'),
+                factPill: document.getElementById('fact-pill'),
+                factText: document.getElementById('fact-text'),
+                streakBtn: document.getElementById('streak-btn'),
+                streakCount: document.getElementById('streak-count'),
+                streakLabel: document.getElementById('streak-label'),
+                appTitle: document.getElementById('app-title'),
+                currentDate: document.getElementById('current-date'),
+                effectsLabel: document.getElementById('effects-label'),
+                toggleEffectsBtn: document.getElementById('toggle-effects-btn'),
+                openProfileBtn: document.getElementById('open-profile-btn'),
+                profileBtnLabel: document.getElementById('profile-btn-label'),
+                eatenTodayLabel: document.getElementById('eaten-today-label'),
+                totalCalories: document.getElementById('total-calories'),
+                goalCaloriesDisplay: document.getElementById('goal-calories-display'),
+                kcalUnit: document.getElementById('kcal-unit'),
+                progressPercent: document.getElementById('progress-percent'),
+                progressBar: document.getElementById('progress-bar'),
+                remainingCaloriesText: document.getElementById('remaining-calories-text'),
+                streakToleranceHint: document.getElementById('streak-tolerance-hint'),
+                editGoalBtn: document.getElementById('edit-goal-btn'),
+                goalEditor: document.getElementById('goal-editor'),
+                goalInput: document.getElementById('goal-input'),
+                saveGoalBtn: document.getElementById('save-goal-btn'),
+                cancelGoalBtn: document.getElementById('cancel-goal-btn'),
+                quickAddTitle: document.getElementById('quick-add-title'),
+                togglePresetManageBtn: document.getElementById('toggle-preset-manage-btn'),
+                presetsContainer: document.getElementById('presets-container'),
+                addPresetForm: document.getElementById('add-preset-form'),
+                presetName: document.getElementById('preset-name'),
+                presetCalories: document.getElementById('preset-calories'),
+                presetGrams: document.getElementById('preset-grams'),
+                addFoodTitle: document.getElementById('add-food-title'),
+                foodForm: document.getElementById('food-form'),
+                foodNameLabel: document.getElementById('food-name-label'),
+                foodName: document.getElementById('food-name'),
+                foodGramsLabel: document.getElementById('food-grams-label'),
+                foodGrams: document.getElementById('food-grams'),
+                foodCaloriesLabel: document.getElementById('food-calories-label'),
+                foodCalories: document.getElementById('food-calories'),
+                foodSuggestions: document.getElementById('food-suggestions'),
+                addEntryBtn: document.getElementById('add-entry-btn'),
+                saveAsPresetBtn: document.getElementById('save-as-preset-btn'),
+                autoCalcHint: document.getElementById('auto-calc-hint'),
+                menuThemeDecor: document.getElementById('menu-theme-decor'),
+                menuTitle: document.getElementById('menu-title'),
+                menuSearch: document.getElementById('menu-search'),
+                menuGrid: document.getElementById('menu-grid'),
+                logTitle: document.getElementById('log-title'),
+                entriesCount: document.getElementById('entries-count'),
+                resetDayBtn: document.getElementById('reset-day-btn'),
+                resetDayLabel: document.getElementById('reset-day-label'),
+                foodLogContainer: document.getElementById('food-log-container'),
+                profileModal: document.getElementById('profile-modal'),
+                profileCloseBtn: document.getElementById('profile-close-btn'),
+                profileCancelBtn: document.getElementById('profile-cancel-btn'),
+                profileForm: document.getElementById('profile-form'),
+                langSelect: document.getElementById('lang-select'),
+                profileNickname: document.getElementById('profile-nickname'),
+                profileAge: document.getElementById('profile-age'),
+                profileHeight: document.getElementById('profile-height'),
+                profileWeight: document.getElementById('profile-weight'),
+                profileActivity: document.getElementById('profile-activity'),
+                profileGoalType: document.getElementById('profile-goal-type'),
+                calcResultValue: document.getElementById('calc-result-value'),
+                supportLinkBtn: document.getElementById('support-link-btn'),
+                supportBtnLabel: document.getElementById('support-btn-label'),
+                supportHint: document.getElementById('support-hint'),
+                toast: document.getElementById('toast'),
+                toastMessage: document.getElementById('toast-message')
+            };
+
+            let toastTimer = null;
+            let resetConfirmTimer = null;
+            let resetArmed = false;
+
+            function showToast(msg) {
+                if (!els.toast || !els.toastMessage) return;
+                els.toastMessage.textContent = msg;
+                els.toast.classList.remove('opacity-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => els.toast.classList.add('opacity-0'), 2000);
+            }
+
+            function t() {
+                return I18N[state.lang] || I18N.en;
+            }
+
+            function escapeHtml(str) {
+                return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+            }
+
+            function getFoodDisplayName(item) {
+                return (item.names && (item.names[state.lang] || item.names.en)) || '';
+            }
+
+            function renderParticles() {
+                if (!els.particlesLayer) return;
+                els.particlesLayer.innerHTML = '';
+                if (!state.effects) return;
+                const symbols = { winter: ['❄️', '❅'], spring: ['🌸', '🌺'], summer: ['✨', '☀️'], autumn: ['🍂', '🍁'], halloween: ['🦇', '🎃'] };
+                const pool = symbols[state.theme] || symbols.winter;
+                for (let i = 0; i < 12; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'particle text-base opacity-60';
+                    el.textContent = pool[i % pool.length];
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.animationDuration = (8 + Math.random() * 10) + 's';
+                    el.style.animationDelay = (-Math.random() * 12) + 's';
+                    els.particlesLayer.appendChild(el);
+                }
+            }
+
+            function applyTheme(theme) {
+                const safeTheme = ALLOWED_THEMES.has(theme) ? theme : 'winter';
+                state.theme = safeTheme;
+                document.documentElement.setAttribute('data-theme', safeTheme);
+                safeSet(STORAGE_KEYS.theme, safeTheme);
+                if (els.menuThemeDecor) els.menuThemeDecor.textContent = THEME_DECOR[safeTheme] || '✨';
+                renderParticles();
+            }
+
+            function applyLanguage() {
+                const d = t();
+                document.documentElement.lang = state.lang;
+                els.appTitle.textContent = d.appTitle;
+                els.currentDate.textContent = new Date().toLocaleDateString(d.locale, { weekday: 'long', day: 'numeric', month: 'long' });
+                els.effectsLabel.textContent = d.effects;
+                els.profileBtnLabel.textContent = (state.profile && state.profile.nickname) ? state.profile.nickname.slice(0, 24) : d.profile;
+                els.eatenTodayLabel.textContent = d.eatenToday;
+                els.kcalUnit.textContent = d.kcal;
+                els.editGoalBtn.textContent = d.goal;
+                els.saveGoalBtn.textContent = d.save;
+                els.cancelGoalBtn.textContent = d.cancel;
+                els.streakLabel.textContent = d.streak;
+                els.streakToleranceHint.textContent = d.streakHint;
+                els.quickAddTitle.textContent = d.quickAdd;
+                els.togglePresetManageBtn.textContent = state.isManagingPresets ? d.done : d.manage;
+                els.addFoodTitle.textContent = d.addFood;
+                els.foodNameLabel.textContent = d.dishName;
+                els.foodGramsLabel.textContent = d.grams;
+                els.foodCaloriesLabel.textContent = d.calories;
+                els.addEntryBtn.textContent = d.add;
+                els.menuTitle.textContent = d.menu;
+                els.menuSearch.placeholder = d.searchPlaceholder;
+                els.logTitle.textContent = d.todayLog;
+                els.resetDayLabel.textContent = d.resetDay;
+                els.langSelect.value = state.lang;
+
+                if (els.supportLinkBtn) {
+                    els.supportLinkBtn.href = sanitizeExternalUrl(SUPPORT_URL);
+                }
+
+                const catMap = { all: d.catAll, '1': d.cat1, '2': d.cat2, '3': d.cat3, snacks: d.catSnacks, sweets: d.catSweets };
+                document.querySelectorAll('.menu-cat-btn').forEach(btn => {
+                    btn.textContent = catMap[btn.dataset.cat] || btn.dataset.cat;
+                    const active = btn.dataset.cat === state.activeCategory;
+                    btn.className = `menu-cat-btn touch-manipulation px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition ${active ? 'theme-accent-bg' : 'theme-input hover:bg-white/10'}`;
+                });
+
+                populateFoodSuggestions();
+                renderSummary();
+                renderPresets();
+                renderMenu();
+                renderLog();
+            }
+
+            function populateFoodSuggestions() {
+                els.foodSuggestions.innerHTML = FOOD_DB.map(item => `<option value="${escapeHtml(getFoodDisplayName(item))}"></option>`).join('');
+            }
+
+            function renderSummary() {
+                const total = state.entries.reduce((sum, e) => sum + (Number(e.calories) || 0), 0);
+                const pct = Math.min(100, Math.round((total / state.goal) * 100));
+                const diff = state.goal - total;
+                els.totalCalories.textContent = total;
+                els.goalCaloriesDisplay.textContent = state.goal;
+                els.progressPercent.textContent = pct + '%';
+                els.progressBar.style.width = pct + '%';
+                els.remainingCaloriesText.textContent = diff >= 0
+                    ? `${t().remaining}: ${diff} ${t().kcal}`
+                    : `${t().over} ${Math.abs(diff)} ${t().kcal}`;
+
+                const inRange = total > 0 && Math.abs(total - state.goal) <= 400;
+                if (inRange) state.streakDays[todayKey] = true;
+                else delete state.streakDays[todayKey];
+                safeSet(STORAGE_KEYS.streakDays, state.streakDays);
+                els.streakCount.textContent = Object.keys(state.streakDays).length;
+            }
+
+            function renderPresets() {
+                els.presetsContainer.innerHTML = '';
+                state.presets.forEach(preset => {
+                    if (!preset || typeof preset.name !== 'string') return;
+                    const wrap = document.createElement('div');
+                    wrap.className = 'inline-flex items-center rounded-xl theme-input overflow-hidden';
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'touch-manipulation px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5 hover:bg-white/10 transition';
+                    btn.innerHTML = `<span class="font-medium">${escapeHtml(preset.name)}${preset.grams ? ` <span class="theme-muted-text">(${Number(preset.grams)}${t().g})</span>` : ''}</span><span class="theme-accent-text font-semibold tabular-nums">${Number(preset.calories) || 0}</span>`;
+                    btn.addEventListener('click', () => addEntry(preset.name, preset.calories, preset.grams));
+                    wrap.appendChild(btn);
+
+                    if (state.isManagingPresets) {
+                        const del = document.createElement('button');
+                        del.type = 'button';
+                        del.className = 'px-2 py-2 text-rose-400 hover:bg-rose-500/20 text-xs';
+                        del.textContent = '✕';
+                        del.addEventListener('click', () => {
+                            state.presets = state.presets.filter(p => p.id !== preset.id);
+                            safeSet(STORAGE_KEYS.presets, state.presets);
+                            renderPresets();
+                        });
+                        wrap.appendChild(del);
+                    }
+                    els.presetsContainer.appendChild(wrap);
+                });
+            }
+
+            function renderMenu() {
+                const q = state.searchQuery.trim().toLowerCase();
+                const filtered = FOOD_DB.filter(item => {
+                    if (state.activeCategory !== 'all' && item.cat !== state.activeCategory) return false;
+                    if (!q) return true;
+                    return Object.values(item.names).some(n => n.toLowerCase().includes(q));
+                });
+
+                els.menuGrid.innerHTML = filtered.map(item => {
+                    const name = getFoodDisplayName(item);
+                    return `
+                        <button type="button" data-food-name="${escapeHtml(name)}" data-food-kcal="${Number(item.kcal)}"
+                            class="menu-item-btn touch-manipulation theme-input rounded-xl p-3 text-left flex items-center justify-between gap-2 hover:border-sky-400/60 hover:bg-white/10 transition">
+                            <span class="text-xs sm:text-sm font-medium truncate">${escapeHtml(name)}</span>
+                            <span class="shrink-0 text-xs font-bold theme-accent-text tabular-nums">${Number(item.kcal)} <span class="font-normal theme-muted-text">${t().kcal}/100${t().g}</span></span>
+                        </button>
+                    `;
+                }).join('');
+
+                els.menuGrid.querySelectorAll('.menu-item-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        els.foodName.value = btn.dataset.foodName;
+                        els.foodGrams.value = 100;
+                        els.foodCalories.value = btn.dataset.foodKcal;
+                        els.foodGrams.focus();
+                    });
+                });
+            }
+
+            function renderLog() {
+                els.entriesCount.textContent = state.entries.length;
+                if (!state.entries.length) {
+                    els.foodLogContainer.innerHTML = `<p class="text-xs sm:text-sm theme-muted-text text-center py-6">${escapeHtml(t().emptyLog)}</p>`;
+                    return;
+                }
+                els.foodLogContainer.innerHTML = state.entries.map(entry => `
+                    <div class="theme-input rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-sm font-medium truncate">${escapeHtml(entry.name)}</p>
+                            <p class="text-xs theme-muted-text">${entry.grams ? `${Number(entry.grams)}${t().g} · ` : ''}${escapeHtml(entry.time || '')}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-sm font-bold theme-accent-text tabular-nums">${Number(entry.calories) || 0} ${t().kcal}</span>
+                            <button type="button" data-del-id="${escapeHtml(entry.id)}" class="del-entry-btn touch-manipulation w-7 h-7 rounded-lg hover:bg-rose-500/20 text-rose-400 text-xs flex items-center justify-center">✕</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                els.foodLogContainer.querySelectorAll('.del-entry-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.entries = state.entries.filter(e => e.id !== btn.dataset.delId);
+                        safeSet(STORAGE_KEYS.entries, state.entries);
+                        renderSummary();
+                        renderLog();
+                        showToast(t().deleted);
+                    });
+                });
+            }
+
+            function addEntry(name, calories, grams) {
+                const cleanName = String(name || '').trim().slice(0, 100);
+                const kcal = Math.min(10000, Math.max(1, Math.round(Number(calories) || 0)));
+                if (!cleanName || !kcal) return;
+                const entry = {
+                    id: 'e_' + Date.now() + Math.random().toString(16).slice(2, 6),
+                    date: todayKey,
+                    name: cleanName,
+                    calories: kcal,
+                    grams: grams ? Math.min(5000, Math.max(1, Math.round(Number(grams)))) : null,
+                    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                };
+                state.entries.unshift(entry);
+                safeSet(STORAGE_KEYS.entries, state.entries);
+                renderSummary();
+                renderLog();
+                showToast(`${t().added}: ${entry.name}`);
+            }
+
+            function calculateNorm() {
+                const p = state.profile;
+                const w = Math.min(250, Math.max(30, Number(els.profileWeight.value) || p.weight));
+                const h = Math.min(240, Math.max(100, Number(els.profileHeight.value) || p.height));
+                const a = Math.min(100, Math.max(10, Number(els.profileAge.value) || p.age));
+                const act = Number(els.profileActivity.value) || p.activity;
+                const bmr = 10 * w + 6.25 * h - 5 * a + (p.gender === 'female' ? -161 : 5);
+                const mult = els.profileGoalType.value === 'lose' ? 0.85 : (els.profileGoalType.value === 'gain' ? 1.15 : 1);
+                const norm = Math.min(8000, Math.max(1200, Math.round((bmr * act * mult) / 10) * 10));
+                els.calcResultValue.textContent = `${norm} ${t().kcal}`;
+                return norm;
+            }
+
+            function updateGenderButtons() {
+                document.querySelectorAll('.gender-btn').forEach(btn => {
+                    const active = btn.dataset.gender === state.profile.gender;
+                    btn.className = `gender-btn touch-manipulation py-2 rounded-xl text-sm font-medium transition ${active ? 'theme-accent-bg font-semibold' : 'theme-input hover:bg-white/10'}`;
+                });
+            }
+
+            document.querySelectorAll('[data-theme-btn]').forEach(btn => btn.addEventListener('click', () => applyTheme(btn.dataset.themeBtn)));
+            els.toggleEffectsBtn.addEventListener('click', () => {
+                state.effects = !state.effects;
+                safeSet(STORAGE_KEYS.effects, state.effects);
+                renderParticles();
+            });
+            els.factPill.addEventListener('click', () => {
+                state.factIndex = (state.factIndex + 1) % FACTS_LIST.length;
+                els.factText.textContent = FACTS_LIST[state.factIndex];
+            });
+
+            els.editGoalBtn.addEventListener('click', () => {
+                els.goalInput.value = state.goal;
+                els.goalEditor.classList.remove('hidden');
+            });
+            els.cancelGoalBtn.addEventListener('click', () => els.goalEditor.classList.add('hidden'));
+            els.saveGoalBtn.addEventListener('click', () => {
+                const val = Number(els.goalInput.value);
+                if (val >= 800 && val <= 8000) {
+                    state.goal = val;
+                    safeSet(STORAGE_KEYS.goal, val);
+                    els.goalEditor.classList.add('hidden');
+                    renderSummary();
+                    showToast(t().saved);
+                }
+            });
+
+            els.togglePresetManageBtn.addEventListener('click', () => {
+                state.isManagingPresets = !state.isManagingPresets;
+                els.addPresetForm.classList.toggle('hidden', !state.isManagingPresets);
+                els.togglePresetManageBtn.textContent = state.isManagingPresets ? t().done : t().manage;
+                renderPresets();
+            });
+            els.addPresetForm.addEventListener('submit', e => {
+                e.preventDefault();
+                const name = els.presetName.value.trim().slice(0, 80);
+                const kcal = Number(els.presetCalories.value);
+                if (!name || !kcal) return;
+                state.presets.push({ id: 'p_' + Date.now(), name, calories: kcal, grams: Number(els.presetGrams.value) || null });
+                safeSet(STORAGE_KEYS.presets, state.presets);
+                els.addPresetForm.reset();
+                renderPresets();
+            });
+
+            function tryAutoCalc() {
+                const q = els.foodName.value.trim().toLowerCase();
+                const grams = Number(els.foodGrams.value);
+                if (!q || !grams) { els.autoCalcHint.classList.add('hidden'); return; }
+                const match = FOOD_DB.find(i => Object.values(i.names).some(n => n.toLowerCase() === q));
+                if (match) {
+                    const kcal = Math.round((match.kcal * grams) / 100);
+                    els.foodCalories.value = kcal;
+                    els.autoCalcHint.textContent = `${match.kcal} ${t().kcal}/100${t().g} × ${grams}${t().g} = ${kcal} ${t().kcal}`;
+                    els.autoCalcHint.classList.remove('hidden');
+                }
+            }
+            els.foodName.addEventListener('input', tryAutoCalc);
+            els.foodGrams.addEventListener('input', tryAutoCalc);
+            els.foodCalories.addEventListener('input', () => els.autoCalcHint.classList.add('hidden'));
+
+            els.foodForm.addEventListener('submit', e => {
+                e.preventDefault();
+                addEntry(els.foodName.value, els.foodCalories.value, els.foodGrams.value);
+                els.foodForm.reset();
+                els.autoCalcHint.classList.add('hidden');
+            });
+
+            els.saveAsPresetBtn.addEventListener('click', () => {
+                const name = els.foodName.value.trim().slice(0, 80);
+                const kcal = Number(els.foodCalories.value);
+                if (!name || !kcal) return;
+                state.presets.push({ id: 'p_' + Date.now(), name, calories: kcal, grams: Number(els.foodGrams.value) || null });
+                safeSet(STORAGE_KEYS.presets, state.presets);
+                renderPresets();
+                showToast(t().saved);
+            });
+
+            document.querySelectorAll('.menu-cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.activeCategory = btn.dataset.cat;
+                    document.querySelectorAll('.menu-cat-btn').forEach(b => {
+                        const active = b.dataset.cat === state.activeCategory;
+                        b.className = `menu-cat-btn touch-manipulation px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition ${active ? 'theme-accent-bg' : 'theme-input hover:bg-white/10'}`;
+                    });
+                    renderMenu();
+                });
+            });
+
+            els.menuSearch.addEventListener('input', e => {
+                state.searchQuery = e.target.value;
+                renderMenu();
+            });
+
+            els.openProfileBtn.addEventListener('click', () => {
+                els.profileNickname.value = state.profile.nickname || '';
+                els.profileAge.value = state.profile.age;
+                els.profileHeight.value = state.profile.height;
+                els.profileWeight.value = state.profile.weight;
+                els.profileActivity.value = state.profile.activity;
+                els.profileGoalType.value = state.profile.goalType;
+                updateGenderButtons();
+                calculateNorm();
+                els.profileModal.classList.remove('hidden');
+            });
+            els.profileCloseBtn.addEventListener('click', () => els.profileModal.classList.add('hidden'));
+            els.profileCancelBtn.addEventListener('click', () => els.profileModal.classList.add('hidden'));
+            els.langSelect.addEventListener('change', e => {
+                const nextLang = ALLOWED_LANGS.has(e.target.value) ? e.target.value : 'en';
+                state.lang = nextLang;
+                safeSet(STORAGE_KEYS.lang, nextLang);
+                applyLanguage();
+            });
+            document.querySelectorAll('.gender-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.profile.gender = btn.dataset.gender === 'female' ? 'female' : 'male';
+                    updateGenderButtons();
+                    calculateNorm();
+                });
+            });
+            [els.profileAge, els.profileHeight, els.profileWeight, els.profileActivity, els.profileGoalType].forEach(el => el.addEventListener('input', calculateNorm));
+            els.profileForm.addEventListener('submit', e => {
+                e.preventDefault();
+                state.profile.nickname = els.profileNickname.value.trim().slice(0, 40);
+                state.profile.age = Math.min(100, Math.max(10, Number(els.profileAge.value) || 25));
+                state.profile.height = Math.min(240, Math.max(100, Number(els.profileHeight.value) || 175));
+                state.profile.weight = Math.min(250, Math.max(30, Number(els.profileWeight.value) || 72));
+                state.profile.activity = Number(els.profileActivity.value) || 1.55;
+                state.profile.goalType = els.profileGoalType.value;
+                state.goal = calculateNorm();
+                safeSet(STORAGE_KEYS.profile, state.profile);
+                safeSet(STORAGE_KEYS.goal, state.goal);
+                els.profileModal.classList.add('hidden');
+                applyLanguage();
+                showToast(t().saved);
+            });
+
+            if (els.streakBtn) {
+                els.streakBtn.addEventListener('click', () => showToast(`${t().streak}: ${Object.keys(state.streakDays).length}`));
+            }
+            els.resetDayBtn.addEventListener('click', () => {
+                if (!state.entries.length) return;
+                if (!resetArmed) {
+                    resetArmed = true;
+                    const prevText = els.resetDayLabel.textContent;
+                    els.resetDayLabel.textContent = state.lang === 'ru' ? 'Нажми ещё раз' : (state.lang === 'uk' ? 'Натисни ще раз' : 'Click again');
+                    showToast(els.resetDayLabel.textContent);
+                    clearTimeout(resetConfirmTimer);
+                    resetConfirmTimer = setTimeout(() => {
+                        resetArmed = false;
+                        els.resetDayLabel.textContent = prevText;
+                    }, 3000);
+                    return;
+                }
+                resetArmed = false;
+                clearTimeout(resetConfirmTimer);
+                state.entries = [];
+                safeSet(STORAGE_KEYS.entries, []);
+                renderSummary();
+                renderLog();
+                applyLanguage();
+                showToast(t().dayReset);
+            });
+
+            applyTheme(state.theme);
+            applyLanguage();
+        })();
+    </script>
+</body>
+</html>
